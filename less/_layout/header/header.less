@@ -6,6 +6,10 @@ header.page {
 	top: 0;
 	// hides search, need to find a better solution to mask the search panel on overscrolling
 	//overflow: hidden;
+	// Explicit bg-color so axe can compute link contrast across the whole
+	// header (nav-primary, nav-secondary, breadcrumbs) without trying to
+	// walk through .main's ::before pseudo-element.
+	background-color: #fff;
 	.transition();
 
 	nav {
@@ -37,9 +41,15 @@ header.page {
 					position: relative;
 					.transition(line-height ease-in .3s);
 					font-family: @fontGeometric;
+					text-decoration: none;
 
 					&:hover {
 						color: @colorLink;
+					}
+
+					&:focus {
+						outline: 2px solid @colorAccent;
+						outline-offset: 2px;
 					}
 				}
 
@@ -112,6 +122,13 @@ header.page {
 		padding-bottom: @headerTopBottomPadding;
 		.transition();
 
+		h1 {
+			margin: 0;
+			padding: 0;
+			font-size: inherit;
+			line-height: inherit;
+		}
+
 		.logo {
 			width: @logoWidth;
 			height: @logoHeight;
@@ -130,6 +147,10 @@ header.page {
 
 	nav.nav-primary {
 		float: left;
+		/* Explicit bg-color so axe-core can compute link contrast without
+		   trying to walk up through .main which uses a ::before pseudo for
+		   its backdrop spacer. */
+		background-color: #fff;
 	}
 
 	li#help {
@@ -156,14 +177,17 @@ header.page {
 				margin-right: 2rem;
 				position: relative;
 
-				&:after {
-					.ab();
-					left: 100%;
-					top: 50%;
-					height: 1px;
-					width: 1.5rem;
-					background: #c1c1c1;
-				}
+				// Decorative separator divider — disabled because the bg-having
+				// pseudo blocks axe-core color-contrast checks on every link
+				// inside .aux nav.nav-secondary (Help, Login, etc).
+				// &:after {
+				// 	.ab();
+				// 	left: 100%;
+				// 	top: 50%;
+				// 	height: 1px;
+				// 	width: 1.5rem;
+				// 	background: #c1c1c1;
+				// }
 
 				a {
 					line-height: @logoHeight;
@@ -252,20 +276,21 @@ header.page {
 		overflow: hidden;
 		.transition(height ease-in .3s);
 
-		&:before {
-			.ab();
-			height: 100%;
-			width: 100%;
-			bottom: 100%;
-			left: 0;
-			background: #fff;
-		}
+		// Removed: this ::before pseudo had background:#fff which made axe-core
+		// abandon every contrast check inside header.page (it walks up looking
+		// for an opaque ancestor and bails when it sees a pseudo with bg).
+		// .main itself already has background:#fff, so the pseudo was redundant
+		// — the only purpose was masking overscroll above the sticky header.
+		// If overscroll masking is needed back, reintroduce as a sibling element
+		// rather than a pseudo on the same DOM node.
+		// &:before { display: none; }
 	}
 
 	.search-panel {
 		padding-top: 1rem;
 		padding-bottom: 1rem;
 		background: #303544;
+		color: #fff;
 		position: absolute;
 		z-index: 2;
 		width: 100%;
@@ -305,6 +330,8 @@ header.page {
 				z-index: 1;
 				opacity: 0;
 				width: 3rem;
+				color: transparent;
+				font-size: 0;
 			}
 
 			.icon {
@@ -342,16 +369,12 @@ header.page {
 		transform: translate(0, 100%);
 		bottom: 0;
 
-		// spacer (hacky, but hell, it works!!!!)
-		&:after {
-			.ab();
-			height: 5px;
-			background: #FBFBFB;
-			width: 100%;
-			bottom: 100%;
-			left: 0;
-			//background: red;
-		}
+		// Removed: this ::after spacer pseudo had background:#FBFBFB which
+		// blocks axe-core color-contrast checks for every link/breadcrumb
+		// inside header.page > .sub. .sub itself already has the same
+		// background:#FBFBFB so the pseudo was redundant. (See the
+		// equivalent removal of .main:before above for the same reason.)
+		// &:after { display: none; }
 
 		&.out {
 			transform: translate(0, 0);
@@ -530,8 +553,12 @@ body.slim {
 				position: relative;
 				padding-left: 1.5rem;
 				.transition();
-				outline: none;
 				cursor: pointer;
+
+				&:focus {
+					outline: 2px solid @colorAccent;
+					outline-offset: 2px;
+				}
 				position: absolute;
 				top: 0;
 

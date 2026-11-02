@@ -1,0 +1,6 @@
+@import url("/core/plugins/usage/overview/assets/css/overview.css");
+
+/* WCAG 2.1 AA contrast override */
+.usage-label {
+	color: rgba(0, 0, 0, 0.54);
+}

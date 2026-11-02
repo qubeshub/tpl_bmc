@@ -1,6 +1,6 @@
 #footer {
   padding: 0;
-  color: #aaa;
+  color: #767676;
   font-size: .9em;
   background: #ddd;
 }
@@ -49,7 +49,7 @@
   display: inline;
   margin-left: 2em;
   text-shadow: none;
-  color: #aaa;
+  color: #767676;
 }
 #footer ul#legalese .policy {
   position: absolute;

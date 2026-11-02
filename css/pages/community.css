@@ -136,10 +136,13 @@
 .module-feature .blog-title,
 .module-feature .newsletter-title,
 .module-feature .fmn-title {
-  background-color: #fff;
+  /* Use rgba on the bg directly instead of opacity so inner text stays fully
+     opaque and axe can compute contrast against the (approximately white)
+     surface. opacity:.95 used to apply to the children, which prevented axe
+     from sampling the bg. */
+  background-color: rgba(255, 255, 255, 0.95);
   border: 1px solid #f1f1f1;
   bottom: 0;
-  opacity: .95;
   padding: .625em;
   position: absolute;
   width: 100%;
@@ -164,7 +167,7 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;
-  color: #597f2f;
+  color: #557e29;
 }
 
 .module-feature .billboard-header a:hover,
@@ -307,7 +310,7 @@
 }
 
 .page-body .content .search input[type='submit'] {
-  background-color: #597f2f;
+  background-color: #557e29;
   color: #fff;
 }
 
@@ -336,8 +339,8 @@
 
 .one .fmn-intro .link {
   border-radius: 2px;
-  box-shadow: inset 0 0 0 1px #597f2f;
-  color: #597f2f;
+  box-shadow: inset 0 0 0 1px #557e29;
+  color: #557e29;
   padding: .25em .75em;
   position: relative;
   text-transform: capitalize;
@@ -487,8 +490,8 @@
 
 .one .ambassador .link {
   border-radius: 2px;
-  box-shadow: inset 0 0 0 1px #597f2f;
-  color: #597f2f;
+  box-shadow: inset 0 0 0 1px #557e29;
+  color: #557e29;
   padding: .25em .75em;
   position: relative;
   text-transform: capitalize;
@@ -632,7 +635,7 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;
-  color: #597f2f;
+  color: #557e29;
 }
 
 .two .module-workshops .billboard .billboard-header a:hover {
@@ -823,7 +826,7 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;
-  color: #597f2f;
+  color: #557e29;
 }
 
 .five .module-sites .group .group-description a:hover {
@@ -840,8 +843,8 @@
 
 .c-six .link {
   border-radius: 2px;
-  box-shadow: inset 0 0 0 1px #597f2f;
-  color: #597f2f;
+  box-shadow: inset 0 0 0 1px #557e29;
+  color: #557e29;
   padding: .25em .75em;
   position: relative;
   text-transform: capitalize;

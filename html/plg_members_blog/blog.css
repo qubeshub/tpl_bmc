@@ -1,0 +1,17 @@
+@import url("/core/plugins/members/blog/assets/css/blog.css");
+
+/* WCAG 2.1 AA contrast overrides */
+.blog-entries dl.entry-meta {
+	color: #767676;
+}
+.blog-entries li dl.entry-meta dt a.comment-counter:link,
+.blog-entries li dl.entry-meta dt a.comment-counter:visited,
+.blog-entries li dl.entry-meta dt a.comment-counter:active {
+	color: #595959 !important;
+}
+div.entry dl.entry-meta {
+	color: #595959;
+}
+dl.entry-meta dd.entry-options a {
+	color: #767676;
+}

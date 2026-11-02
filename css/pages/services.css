@@ -80,6 +80,7 @@
   display: flex;
   flex-wrap: nowrap;
   color: #fff;
+  background-color: #000; /* fallback under 70% black gradient so axe can evaluate contrast */
   text-align: center;
 }
 
@@ -88,6 +89,7 @@
   margin: 0 auto;
   padding: 2.5em;
   width: 75%;
+  background-color: #000; /* fallback for axe contrast eval over gradient */
 }
 
 .service-header .intro .link {
@@ -170,8 +172,8 @@
 
 .one .community .link {
   border-radius: 2px;
-  box-shadow: inset 0 0 0 1px #597f2f;
-  color: #597f2f;
+  box-shadow: inset 0 0 0 1px #557e29;
+  color: #557e29;
   padding: .25em .75em;
   position: relative;
   text-transform: capitalize;
@@ -291,8 +293,8 @@
 
 .two .link, .three .link, .four .link {
   border-radius: 2px;
-  box-shadow: inset 0 0 0 1px #597f2f;
-  color: #597f2f;
+  box-shadow: inset 0 0 0 1px #557e29;
+  color: #557e29;
   padding: .25em .75em;
   position: relative;
   text-transform: capitalize;
@@ -434,8 +436,8 @@
 
 .five .contact-qubes .link {
   border-radius: 2px;
-  box-shadow: inset 0 0 0 1px #597f2f;
-  color: #597f2f;
+  box-shadow: inset 0 0 0 1px #557e29;
+  color: #557e29;
   padding: .25em .75em;
   position: relative;
   text-transform: capitalize;

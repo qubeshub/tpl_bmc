@@ -1,0 +1,6 @@
+@import url('/core/components/com_tools/site/assets/css/tools.css');
+
+/* WCAG contrast: #7AAB69 on white = 2.85:1 fails AA */
+.source-code.open {
+  color: #4a7a3a; /* darker green for AA contrast on white */
+}

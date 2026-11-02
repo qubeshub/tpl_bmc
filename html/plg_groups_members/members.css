@@ -14,3 +14,25 @@
   padding: 0.5em 1em;
   text-align: center;
 }
+
+/* WCAG contrast overrides */
+.member-card .member-roles,
+.entries .roles {
+  color: #595959;
+}
+.member-card .member-roles a,
+.entries .roles .roles-list a {
+  color: #595959;
+  border-bottom-color: #595959;
+}
+.member-card .member-card-lower .member-options a {
+  color: #595959;
+}
+.members-header {
+  color: #595959;
+}
+/* Manager status badge - #F17 background has insufficient contrast with white text */
+.entries .manager .status,
+.group_members .groups tbody .manager .status {
+  background-color: #cc0055;
+}

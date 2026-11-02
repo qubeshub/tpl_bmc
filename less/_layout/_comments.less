@@ -48,7 +48,9 @@ ol.comments {
 		color: @white;
 		font-size: 90%;
 
-		a {
+		// Delete is a <button form="hz-post-action">; the rest are still links
+		a,
+		button {
 			margin-right: 1em;
 			color: @commentOptionColor;
 			border: none;
@@ -58,26 +60,31 @@ ol.comments {
 			}
 		}
 
-		&:hover a {
+		&:hover a,
+		&:hover button {
 			color: @commentOptionHoverColor;
 		}
 		a.active,
-		a:hover {
+		a:hover,
+		button:hover {
 			color: @commentOptionColorHover;
 		}
 		a.abuse:hover,
-		a.delete:hover {
+		a.delete:hover,
+		button.delete:hover {
 			color: @commentOptionDangerColor;
 		}
 		a.active:before {
 			content: "\2716";
 		}
 		a.edit,
-		a.delete {
+		a.delete,
+		button.delete {
 			float: right;
 		}
 	}
 	.comment-options a span,
+	.comment-options button span,
 	dl.comment-details {
 		display: none;
 	}
@@ -253,7 +260,7 @@ ol.comments {
 			padding: 0;
 		}
 		.attachment-meta {
-			color: #aaa;
+			color: #767676;
 		}
 		.attachment-action:before {
 			content: "\2014";
@@ -407,7 +414,7 @@ ol.comments .time {
 	}
 	.sidenote {
 		padding: 0.61803399em 1.61803399em;
-		color: #aaa;
+		color: #767676;
 		margin: 0.61803399em -1.61803399em 0 -1.61803399em;
 		background: darken(@commentFormBackground, 5%); /*#fafafa;*/
 	}

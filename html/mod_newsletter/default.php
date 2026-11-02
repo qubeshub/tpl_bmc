@@ -9,25 +9,31 @@
 defined('_HZEXEC_') or die();
 
 $token = Session::getFormToken();
+// Unique per-module-instance suffix so the signup form (which appears in both
+// the header and footer on most pages) doesn't produce duplicate element ids.
+static $newsletter_instance = 0;
+$newsletter_instance++;
+$iid = $newsletter_instance;
 
 if (is_object($this->mailinglist)) : ?>
 	<form class="mailinglist-signup" action="<?php echo Route::url('index.php?option=com_newsletter'); ?>" method="post">
-		<h4>Subscribe to our newsletter</h4>
+		<h3>Subscribe to our newsletter</h3>
 
 		<?php if (is_object($this->subscription)) : ?>
 			<span><?php echo Lang::txt('You are already subscribed to our newsletter. <br><a href="%s">Manage your newsletter subscriptions.</a>', Route::url('index.php?option=com_newsletter&task=subscribe')); ?></span>
 		<?php else : ?>
 			<div>
-				<label for="email">
-					<input type="text" name="email_<?php echo $token; ?>" id="email" value="<?php echo User::get('email'); ?>" placeholder="email address" data-invalid="<?php echo Lang::txt('MOD_NEWSLETTER_EMAIL_INVALID'); ?>" />
-				</label>
+				<label for="newsletter-email-<?php echo $iid; ?>" class="sr-only">Email address</label>
+					<input type="email" name="email_<?php echo $token; ?>" id="newsletter-email-<?php echo $iid; ?>" value="<?php echo User::get('email'); ?>" placeholder="email address" aria-label="Email address" data-invalid="<?php echo Lang::txt('MOD_NEWSLETTER_EMAIL_INVALID'); ?>" />
 
-				<label for="hp1_<?php echo $token; ?>" id="hp1">
-					<?php echo Lang::txt('MOD_NEWSLETTER_HONEYPOT'); ?> <span class="optional"><?php echo Lang::txt('MOD_NEWSLETTER_HONEYPOT_LEAVE_BLANK'); ?></span>
-					<input type="text" name="hp1" id="hp1_<?php echo $token; ?>" value="" />
-				</label>
+				<div aria-hidden="true" style="position:absolute;left:-9999px;">
+					<label for="hp1_<?php echo $token; ?>_<?php echo $iid; ?>">
+						<?php echo Lang::txt('MOD_NEWSLETTER_HONEYPOT'); ?>
+						<input type="text" name="hp1" id="hp1_<?php echo $token; ?>_<?php echo $iid; ?>" value="" tabindex="-1" autocomplete="off" />
+					</label>
+				</div>
 
-				<input type="submit" value="<?php echo Lang::txt('MOD_NEWSLETTER_SIGN_UP'); ?>" id="sign-up-submit" />
+				<input type="submit" value="<?php echo Lang::txt('MOD_NEWSLETTER_SIGN_UP'); ?>" id="sign-up-submit-<?php echo $iid; ?>" />
 
 				<input type="hidden" name="list_<?php echo $token; ?>" value="<?php echo $this->mailinglist->id; ?>" />
 				<input type="hidden" name="option" value="com_newsletter" />

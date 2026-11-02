@@ -10,3 +10,13 @@
 	height: auto;
 	padding: 20px 0 50px;
 }
+
+.auth .label-input-pair label {
+	display: block;
+	margin-bottom: 4px;
+	font-weight: 600;
+}
+
+.auth .forgots a {
+	color: #476b22;
+}

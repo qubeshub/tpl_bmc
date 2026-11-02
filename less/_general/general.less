@@ -31,6 +31,20 @@ body {
 	-ms-text-size-adjust: 100%;
 }
 
+/* Screen reader only - visually hidden but accessible */
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
 /* Elements */
 /* Prevents sub and sup affecting line-height in all browsers */
 sub,
@@ -77,12 +91,30 @@ p {
 }
 
 a {
-	text-decoration: none;
+	text-decoration: underline;
 
 	&:hover,
 	&:focus {
-		text-decoration: none;
+		text-decoration: underline;
 	}
+
+	&:focus {
+		outline: 2px solid @colorAccent;
+		outline-offset: 2px;
+	}
+}
+
+// Remove underlines from nav, header, footer, and button links
+header.page a,
+footer.global a,
+nav a,
+.btn,
+a.btn,
+.brand a,
+.dashboard-panel a,
+.mobile-panel a,
+.skip-link {
+	text-decoration: none;
 }
 
 hr {
@@ -114,7 +146,7 @@ img {
 
 blockquote {
 	margin-left: 2em;
-	color: #888;
+	color: #595959;
 	position: relative;
 	background-color: #fff;
 

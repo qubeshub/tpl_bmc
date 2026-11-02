@@ -9,7 +9,8 @@
 .group .group-contents {
   border: 1px solid rgba(0, 0, 0, 0.3);
 }
-.group .user-actions a {
+.group .user-actions a,
+.group .user-actions button {
   line-height: 1em;
 }
 .group-alias {

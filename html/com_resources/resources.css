@@ -120,3 +120,8 @@
 		padding-top: 60px;
 	}
 }
+
+/* WCAG contrast: #999 on white = 2.85:1 fails AA (supporting docs file caption) */
+.supportingdocs .caption {
+	color: #767676;
+}

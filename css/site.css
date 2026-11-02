@@ -16,8 +16,8 @@
   opacity: 0.9;
   background: none;
 }
-input[type="submit"],
-button {
+input[type="submit"]:where(:not([form="hz-post-action"])),
+button:where(:not([form="hz-post-action"])) {
   line-height: 1.61803399em;
   padding: 0.4045085em 1em;
   border: none;
@@ -35,10 +35,21 @@ button {
   -o-transition: all 0.2s ease-out;
   transition: all 0.2s ease-out;
 }
-input[type="submit"]:hover,
-button:hover {
+input[type="submit"]:where(:not([form="hz-post-action"])):hover,
+button:where(:not([form="hz-post-action"])):hover {
   background: #008099;
   border-color: #008099;
+}
+/* Action buttons: a state-changing action is a
+   <button form="hz-post-action" formaction="...">, drawn as a link, not as one
+   of this template's buttons. See css/site.less. */
+body button:where([form="hz-post-action"]:not(.btn)) {
+  color: #4A6E24;
+  font-family: 'montserratregular', Helvetica Neue, Helvetica, sans-serif;
+}
+body button:where([form="hz-post-action"]:not(.btn)):where(:hover) {
+  color: #007a92;
+  text-decoration: none;
 }
 .mobile-panel.show.menu .subpanel.search .label,
 .mobile-panel .subpanel.search .label {

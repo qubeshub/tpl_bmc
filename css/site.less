@@ -20,8 +20,8 @@
   }
 }
 
-input[type="submit"],
-button {
+input[type="submit"]:where(:not([form="hz-post-action"])),
+button:where(:not([form="hz-post-action"])) {
 	line-height: 1.61803399em;
 	padding: 0.4045084975em 1em;
 	border: none;
@@ -45,6 +45,26 @@ button {
     background: #008099;
   	border-color: #008099;
   }
+}
+
+// Action buttons
+//
+// A state-changing action (delete, vote, subscribe, ...) is a
+// <button form="hz-post-action" formaction="..."> standing where a link used
+// to be; core/assets/css/actions.css strips it back to text. The rule above
+// leaves it alone so it is not drawn as one of this template's green buttons,
+// and here it takes the template's link colours. "body" is only there to beat
+// actions.css, which loads after this sheet. A button carrying .btn is meant
+// to look like a button and keeps the button rules.
+// This sheet has no imports, so the link colours are spelt out:
+// @colorLink / @colorLinkHover / @fontGeometric from less/_vars
+body button:where([form="hz-post-action"]:not(.btn)) {
+	color: #4A6E24;
+	font-family: 'montserratregular', Helvetica Neue, Helvetica, sans-serif;
+}
+body button:where([form="hz-post-action"]:not(.btn)):where(:hover) {
+	color: #007a92;
+	text-decoration: none;
 }
 
 .mobile-panel.show.menu .subpanel.search .label,

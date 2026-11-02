@@ -440,7 +440,7 @@ footer.global {
 	padding-top: 3rem;
 	padding-bottom: 3rem;
 
-	& > main {
+	& > .footer-content {
 		display: flex;
 		flex-direction: column;
 		width: 100%;
@@ -448,14 +448,8 @@ footer.global {
 		& > nav {
 			flex-grow: 1;
 
-			h2 {
+			h2, h3 {
 				color: @colorLight;
-			}
-
-			h4 {
-				a {
-					color: @colorLight;
-				}
 			}
 
 			ul,
@@ -498,7 +492,7 @@ footer.global {
 			border-top: 1px solid #636363;
 			padding-top: 1rem;
 
-			h4 {
+			h3 {
 				color: #fff;
 				font-size: 1.1rem;
 			}
@@ -642,7 +636,7 @@ footer.global {
 
 	@media (min-width: 500px) {
 
-		& > main {
+		& > .footer-content {
 
 			& > nav {
 
@@ -656,7 +650,7 @@ footer.global {
 
 	@media (min-width: 700px) {
 
-		& > main {
+		& > .footer-content {
 
 			& > nav {
 
@@ -709,7 +703,7 @@ footer.global {
 
 	@media (min-width: 880px) {
 
-		& > main {
+		& > .footer-content {
 			flex-direction: row;
 
 			& > .form {
@@ -776,6 +770,7 @@ footer.global {
 		position: relative;
 		z-index: 1;
 		color: white;
+		background: #262626;
 		overflow: hidden;
 		//background: greenyellow;
 		//.transition(transform cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.5s);
@@ -792,6 +787,10 @@ footer.global {
 
 			& > .inner {
 				overflow: hidden;
+			}
+
+			p .home-link {
+				color: @colorLight;
 			}
 
 			ul,
@@ -856,6 +855,8 @@ footer.global {
 					cursor: pointer;
 					z-index: 1;
 					opacity: 0;
+					color: transparent;
+					font-size: 0;
 					width: 3rem;
 				}
 

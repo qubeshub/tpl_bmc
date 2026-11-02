@@ -186,7 +186,7 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;
-  color: #597f2f;
+  color: #557e29;
 }
 .module-newsletters .newsletter-title a:hover {
   color: #008099;
@@ -316,7 +316,7 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;
-  color: #597f2f;
+  color: #557e29;
 }
 .newsletter-title a:hover {
   color: #008099;

@@ -198,7 +198,7 @@ input[type="file"]:focus {
   margin: -1.5em 0 0 10em;
   text-align: right;
   font: inherit;
-  color: #aa9;
+  color: #767676;
 }
 #hubForm .submit {
   padding: 1em 0 0 0;
@@ -213,7 +213,7 @@ input[type="file"]:focus {
   width: auto;
 }
 #hubForm .inactive {
-  color: #aa9;
+  color: #767676;
 }
 #hubForm .explaination {
   float: right;
@@ -252,10 +252,10 @@ input[type="file"]:focus {
   color: red;
 }
 #hubForm span.optional {
-  color: #999;
+  color: #767676;
 }
 #hubForm .hint {
-  color: #999;
+  color: #767676;
   font-size: 90%;
 }
 #hubForm span.hint {

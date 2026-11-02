@@ -91,3 +91,19 @@
 .member_collections > #page_options {
   margin-bottom: 4.5em;
 }
+
+/* WCAG contrast overrides */
+#page_menu li .meta .count {
+  background: rgba(255, 255, 255, 0.15);
+  color: #d2d2d2;
+}
+#page_menu li.active .meta .count {
+  background: #767676;
+  color: #fff;
+}
+table.pubstats-wrap td.pubstats-h {
+  color: #595959;
+}
+.pubstats-note {
+  color: #595959;
+}

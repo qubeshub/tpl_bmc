@@ -1,7 +1,7 @@
 @import url('/core/plugins/groups/collections/assets/css/collections.css');
 
-.post .actions a.edit,
-.post .actions a.delete {
+.post .actions :is(a, button).edit,
+.post .actions :is(a, button).delete {
 		width: inherit;
 }
 
@@ -18,4 +18,29 @@
 	font-size: 1.5em;
 	left: -0.1em;
 	top: 0;
+}
+
+/* WCAG contrast: #bbb text on #f0f0f0/#f7f7f7 fails (1.68:1) */
+.post .stats {
+	color: #595959 !important;
+}
+.qq-upload-button,
+.qq-upload-drop-area {
+	color: #595959 !important;
+}
+
+/* WCAG contrast: #9c9c9c on white = 2.85:1 fails AA */
+.attribution,
+.convo.attribution,
+.convo.attribution.reposted,
+.convo.attribution p,
+.convo.attribution time {
+	color: #595959 !important;
+	text-shadow: none !important;
+}
+/* Attribution anchor links (#6e6e6e on #f0f0f0 = 4.47:1 fails AA by a hair) */
+.attribution a,
+.convo.attribution a,
+.convo.attribution.reposted a {
+	color: #4a4a4a !important;
 }

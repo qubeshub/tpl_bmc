@@ -18,7 +18,6 @@
 	//padding: 0.4rem 1rem;
 	padding: 0.7em 0.91em;
 	border: none;
-	outline: none;
 	.rounded(2px);
 
 	margin-bottom: 0; // For input.btn
@@ -45,13 +44,13 @@
 
 	// Focus state for keyboard and accessibility
 	&:focus {
-		.tab-focus();
+		outline: 2px solid @colorAccent;
+		outline-offset: 2px;
 	}
 
 	// Active state
 	&.active,
 	&:active {
-		outline: 0;
 	}
 
 	// Disabled state
@@ -63,8 +62,8 @@
 		.opacity(65);
 		.box-shadow(none);
 		background: #efefef;
-		border: 1px solid #979797;
-		color: #979797;
+		border: 1px solid #767676;
+		color: #767676;
 	}
 
 	&[class^="icon-"],
@@ -132,7 +131,6 @@ a.btn {
 			font-size: 1em;
 			padding: 5px 10px;
 			line-height: 1.61803399em;
-			outline: none;
 			border-top: 1px solid transparent;
 			border-bottom: 1px solid transparent;
 		}
@@ -271,7 +269,6 @@ input[type="submit"].btn {
 
 .btn-group .dropdown-toggle:active,
 .btn-group.open .dropdown-toggle {
-	outline: 0;
 }
 
 .btn-group > .btn + .dropdown-toggle {
@@ -380,13 +377,21 @@ input[type="submit"].btn {
 	background-color: #e5e5e5;
 	border-bottom: 1px solid #ffffff;
 }
-.dropdown-menu > li > a {
+.dropdown-menu > li > a,
+.dropdown-menu > li > button {
 	display: block;
 	padding: 0.2em 1em;
 	clear: both;
 	font-weight: normal;
 	line-height: 1.5em;
 	border: none;
+}
+/* An action in a menu is a <button form="hz-post-action">; fill the row as the
+   links do */
+.dropdown-menu > li > button {
+	box-sizing: border-box;
+	width: 100%;
+	text-align: left;
 }
 
 .btn-more {
@@ -409,13 +414,11 @@ button.chromeless {
 }
 
 .playful {
-	outline: none;
 	display: inline-block;
 
 	& > button,
 	& > span {
 		display: inline-block;
-		outline: none;
 		text-transform: uppercase;
 		font-family: @fontSimpleSemiBold;
 		font-size: 0.8rem;

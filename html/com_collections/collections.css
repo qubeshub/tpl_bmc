@@ -53,3 +53,14 @@ section.main {
 #posts {
   margin: 0 -10px;
 }
+
+/* WCAG contrast overrides */
+.post .actions a,
+.post .actions button,
+.post-stub,
+.empty-collection,
+.empty-posts,
+#posts .post-none,
+.collection-overlay p {
+	color: #595959;
+}

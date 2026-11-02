@@ -29,7 +29,19 @@ a,
 a:active,
 a:visited {
   text-decoration: none;
-  color: #597F2F;
+  color: #557e29;
+}
+/* Links in text blocks need underlines for WCAG link-in-text-block */
+p a, li a, td a, dd a, blockquote a, .pub-body a,
+h1 a, h2 a, h3 a, h4 a, h5 a, h6 a, span a, div a {
+  text-decoration: underline;
+}
+nav a, .menu a, .btn, .super-group-menu a, .super-group-bar a,
+.header-id a, .group-tag a, .group-description a {
+  text-decoration: none;
+}
+.super-group-footer a {
+  text-decoration: underline;
 }
 p {
   margin: 1em 0;

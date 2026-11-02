@@ -35,9 +35,9 @@ $ignoreDst = $params->get('ignore_dst', 0) == 1 ? true : false;
     </span>
     <?php if ($this->group->published == 1 && ($this->user->get('id') == $this->event->get('created_by') || $this->authorized == 'manager')) : ?>
         <?php if (!isset($this->calendar) || !$this->calendar->get('readonly')) : ?>
-            <a class="delete" href="<?php echo Route::url('index.php?option=' . $this->option . '&cn=' . $this->group->get('cn') . '&active=calendar&action=delete&event_id=' . $this->event->get('id')); ?>">
+            <button type="submit" form="hz-post-action" formaction="<?php echo Route::url('index.php?option=' . $this->option . '&cn=' . $this->group->get('cn') . '&active=calendar&action=delete&event_id=' . $this->event->get('id')); ?>" class="delete">
                 Delete
-            </a>
+            </button>
             <a class="edit" href="<?php echo Route::url('index.php?option=' . $this->option . '&cn=' . $this->group->get('cn') . '&active=calendar&action=edit&event_id=' . $this->event->get('id')); ?>">
                 Edit
             </a>
@@ -74,7 +74,8 @@ $ignoreDst = $params->get('ignore_dst', 0) == 1 ? true : false;
 <table class="group-event-details">
     <tbody>
         <?php
-        $timezone     = timezone_name_from_abbr('', $this->event->get('time_zone') * 3600);
+        $ignoreDst    = false;
+        $timezone     = $this->event->get('time_zone') ? $this->event->get('time_zone') : \Config::get('offset');
         $publish_up   = $this->event->get('publish_up');
         $publish_down = $this->event->get('publish_down');
         $allday_event = $this->event->get('allday');
@@ -122,12 +123,12 @@ $ignoreDst = $params->get('ignore_dst', 0) == 1 ? true : false;
             <tr>
                 <th class="date"></th>
                 <td width="50%">
-                    <?php echo Date::of($publish_up, $this->event->get('time_zone'))->format('l, F d, Y', true); ?>
+                    <?php echo Date::of($publish_up)->toTimezone($timezone, 'l, F d, Y'); ?>
                 </td>
                 <th class="time"></th>
                 <td>
                     <!-- <?php echo Date::of($publish_up, $this->event->get('time_zone'))->format('g:i a T', true); ?> -->
-                    <?php echo Date::of($publish_up)->toTimezone($this->event->get('time_zone'), 'g:i a T', $ignoreDst); ?>
+                    <?php echo Date::of($publish_up)->toTimezone($timezone, 'g:i a T'); ?>
 
                 </td>
             </tr>

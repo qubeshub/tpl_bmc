@@ -11,3 +11,16 @@
 .publication .content:after {
   content: "\f02d";
 }
+
+/* WCAG contrast: #9c9c9c on #fff = 2.85:1 fails AA */
+.attribution {
+  color: #595959;
+}
+
+/* WCAG contrast: #bbb on #f0f0f0 = 1.68:1 fails AA */
+.post .stats,
+.post .stats .likes,
+.post .stats .comments,
+.post .stats .reposts {
+  color: #595959 !important;
+}

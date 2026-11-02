@@ -45,6 +45,7 @@
 .title-wrapper .title {
   grid-column: 1/span 4;
   padding: 1em 1em 0 1em;
+  background: #fff; /* explicit so axe contrast eval doesn't punt on overlap */
 }
 @media only screen and (min-width: 60.25em) {
   .title-wrapper .title {
@@ -438,4 +439,15 @@ a.instructor-access {
   width: 100%;
   margin: 1em 0em;
   background: #7f2f31;
-}/*# sourceMappingURL=publications.css.map */
+}
+
+/* WCAG contrast overrides for usage page */
+.tags h4,
+.alignments h4,
+.usage-stats h4 {
+  color: #595959 !important;
+}
+.rankinfo tfoot td {
+  color: #595959 !important;
+}
+/*# sourceMappingURL=publications.css.map */

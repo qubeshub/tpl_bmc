@@ -26,7 +26,7 @@
 .mailinglist-details .description {
 	display: block;
 	margin: 5px 0 0 0;
-	color: #aaa;
+	color: #767676;
 }
 #features .columns form.mailinglist-signup {
 	margin: 0;
@@ -56,10 +56,10 @@
 	font-weight: normal;
 	font-size: 10px;
 	text-transform: uppercase;
-	color: #F00;
+	color: #b30000;
 }
 .mailinglist-signup .optional {
-	color: #aaa;
+	color: #767676;
 }
 .mailinglist-signup input[type=text] {
 	display: inline-block;

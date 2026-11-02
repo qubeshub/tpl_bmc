@@ -38,7 +38,7 @@
 				c1.6,0,3.2,0.3,4.7,1s2.8,1.6,3.9,2.8C54.3,4,56.8,3,59.1,1.6c-0.9,2.8-2.6,5-5.2,6.5c2.4-0.2,4.7-0.9,6.8-1.8
 				C59.1,8.7,57.2,10.7,54.9,12.4z" />
             </svg>
-            <h2>Latest Tweet <span><a href="https://twitter.com/BioQUESTed" target="_blank" rel="noopener">@BioQUESTed</a></span></h2>
+            <h2>Latest Tweet <span><a href="https://twitter.com/BioQUESTed" target="_blank" rel="noopener noreferrer">@BioQUESTed</a></span></h2>
 
             <a class="twitter-timeline" data-theme="light" data-link-color="#597F2F" data-chrome="noheader nofooter" data-tweet-limit="1" href="https://twitter.com/BioQUESTed?ref_src=twsrc%5Etfw">Tweets by BioQUESTed</a> <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
 
